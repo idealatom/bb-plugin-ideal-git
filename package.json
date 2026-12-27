@@ -1,0 +1,39 @@
+{
+  "name": "bb-plugin-ideal-git",
+  "version": "0.1.1",
+  "type": "module",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/idealatom/bb-plugin-ideal-git.git"
+  },
+  "keywords": ["git", "commits", "diff"],
+  "engines": { "bb": ">=0.52", "bbPluginSdk": ">=0.6.255" },
+  "bb": {
+    "name": "Ideal Git",
+    "description": "Copy SHAs and compare commit sizes in Info. Open commits from chat in a Diff tab.",
+    "branding": { "icon": "GitBranch" },
+    "server": "./server.ts",
+    "app": "./app.tsx",
+    "skills": []
+  },
+  "scripts": {
+    "build": "bb plugin build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": { "zod": "^4.6.5" },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.255",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "jsdom": "^26.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sonner": "^2.0.8",
+    "typescript": "^5.7.0",
+    "vitest": "^3.2.7"
+  }
+}

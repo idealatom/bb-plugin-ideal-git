@@ -1,0 +1,115 @@
+.gp-commits {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto auto;
+  column-gap: 6px;
+}
+.gp-commits > li {
+  grid-column: 1 / -1;
+}
+.gp-commits > .gp-row {
+  display: grid;
+  grid-template-columns: subgrid;
+  column-gap: 6px;
+}
+@media (hover: hover) {
+  .gp-commits > .gp-row:hover {
+    background-color: var(--state-hover);
+  }
+}
+.gp-row .gp-sha {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  font: 11px/20px var(--font-mono, monospace);
+  color: var(--subtle-foreground);
+  cursor: pointer;
+  margin-right: 2px;
+}
+.gp-row .gp-sha:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+}
+.gp-row > .gp-added,
+.gp-row > .gp-removed {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.gp-row > .gp-added {
+  grid-column: 4;
+  color: var(--diff-added);
+}
+.gp-row > .gp-removed {
+  grid-column: 5;
+  text-align: left;
+  color: var(--diff-removed);
+}
+.gp-row > time {
+  grid-column: 6;
+  text-align: right;
+  margin-left: 10px;
+}
+@container (width < 22rem) {
+  .gp-commits > .gp-row {
+    height: auto;
+    grid-template-rows: 1.5rem 1.25rem;
+    row-gap: 0;
+  }
+  .gp-row > span:has(.gp-sha) {
+    grid-column: 2 / -2;
+  }
+  .gp-row .gp-sha {
+    position: absolute;
+    left: 1.375rem;
+    bottom: 0;
+  }
+}
+.gp-pointing {
+  cursor: pointer;
+}
+.gp-diff {
+  height: 100%;
+  width: 100%;
+  overflow: auto;
+  font-size: 12px;
+  color: var(--foreground);
+}
+.gp-diff p,
+.gp-summary {
+  padding: 12px 16px;
+  color: var(--muted-foreground);
+}
+.gp-summary code {
+  display: block;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+.gp-diff summary {
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 8px 12px;
+  border-block: 1px solid var(--border);
+  background: var(--surface-recessed);
+  font-variant-numeric: tabular-nums;
+}
+.gp-diff summary::before {
+  content: "▸";
+}
+.gp-diff details[open] summary::before {
+  content: "▾";
+}
+.gp-diff summary span:first-child {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.gp-diff .gp-added {
+  color: var(--diff-added);
+}
+.gp-diff .gp-removed {
+  color: var(--diff-removed);
+}
