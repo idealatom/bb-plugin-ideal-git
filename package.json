@@ -3,6 +3,7 @@
   "version": "0.1.1",
   "type": "module",
   "private": true,
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/idealatom/bb-plugin-ideal-git.git"
@@ -22,9 +23,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
-  "dependencies": { "zod": "^4.6.5" },
+  "dependencies": { "@get-bb/plugin-sdk": "0.6.255", "zod": "^4.6.5" },
   "devDependencies": {
-    "@get-bb/plugin-sdk": "0.6.255",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
