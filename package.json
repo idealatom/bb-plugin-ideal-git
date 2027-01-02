@@ -12,7 +12,7 @@
   "engines": { "bb": ">=0.52", "bbPluginSdk": ">=0.6.255" },
   "bb": {
     "name": "Ideal Git",
-    "description": "Copy SHAs and compare commit sizes in Info. Open commits from chat in a Diff tab.",
+    "description": "See the thread’s working folder, copy SHAs and compare commit sizes in Info, and open commits from chat in Diff.",
     "branding": { "icon": "GitBranch" },
     "server": "./server.ts",
     "app": "./app.tsx",

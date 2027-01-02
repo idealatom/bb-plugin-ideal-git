@@ -1,6 +1,8 @@
 import { useEffect, useEffectEvent, useRef } from "react";
 import {
   definePluginApp,
+  experimental_Icon as Icon,
+  experimental_useEnvironment,
   experimental_useAppPanel,
   type ExperimentalThreadHeaderRowProps,
 } from "@get-bb/plugin-sdk/app";
@@ -10,6 +12,19 @@ import { CommitInfo } from "./info";
 import { useCommits } from "./git";
 import { openCommit, tab } from "./navigation";
 import "./app.css";
+
+function WorkingFolder({ id }: { id: string }) {
+  const { environment } = experimental_useEnvironment(id);
+  const path = environment?.path;
+  if (!path) return null;
+  const name = path.split(/[\\/]/).filter(Boolean).at(-1) ?? path;
+  return (
+    <div className="gp-folder" title={path}>
+      <Icon name="Folder" aria-hidden="true" />
+      <span dir="auto">{name}</span>
+    </div>
+  );
+}
 
 function ChatLinks({ threadId, environment }: ExperimentalThreadHeaderRowProps) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -32,7 +47,12 @@ function ChatLinks({ threadId, environment }: ExperimentalThreadHeaderRowProps) 
       stop();
     };
   }, [threadId, environmentId]);
-  return <span hidden ref={ref} data-gp-chat="" />;
+  return (
+    <>
+      <span hidden ref={ref} data-gp-chat="" />
+      {environmentId && <WorkingFolder key={environmentId} id={environmentId} />}
+    </>
+  );
 }
 
 export default definePluginApp((app) => {
