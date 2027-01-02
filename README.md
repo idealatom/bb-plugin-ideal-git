@@ -2,7 +2,7 @@
 
 Review commits in bb's existing Info and Diff panels. Requires bb 0.52 or later with the built-in Git plugin (`bb--git`) enabled.
 
-- The thread header shows the working folder. Hover over its name to see the full path.
+- When the working folder differs from the project folder, it appears beside the project below the composer. Hover to see the full path or click to copy it.
 - Info → Commits shows a copyable short SHA and line counts for each commit. Click the SHA to copy the full hash. Click the subject for the original Git diff.
 - Click an underlined commit hash in chat to open the built-in Diff. Ideal Git selects Info and activates the matching commit row, expanding the list if needed. You may briefly see Info while it mounts.
 - If the commit isn't available in Info, Ideal Git reuses one closable **Commit diff** tab per thread. It reads patches through Git RPC and displays them with bb's Diff component.

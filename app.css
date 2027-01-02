@@ -1,22 +1,3 @@
-.gp-folder {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  padding: 0 16px 4px;
-  font-size: 12px;
-  line-height: 16px;
-  color: var(--muted-foreground);
-}
-.gp-folder svg {
-  flex: none;
-  width: 14px;
-  height: 14px;
-}
-.gp-folder span {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
 .gp-commits {
   container-type: inline-size;
   display: grid;

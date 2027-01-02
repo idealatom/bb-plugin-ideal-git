@@ -1,32 +1,46 @@
 import { useEffect, useEffectEvent, useRef } from "react";
 import {
   definePluginApp,
-  experimental_Icon as Icon,
+  useSdk,
   experimental_useEnvironment,
   experimental_useAppPanel,
   type ExperimentalThreadHeaderRowProps,
 } from "@get-bb/plugin-sdk/app";
 import { watchChat } from "./chat";
+import { isProjectFolder, mountFolder } from "./folder";
 import { CommitTab } from "./diff";
 import { CommitInfo } from "./info";
 import { useCommits } from "./git";
 import { openCommit, tab } from "./navigation";
 import "./app.css";
 
-function WorkingFolder({ id }: { id: string }) {
+function WorkingFolder({ id, projectId }: { id: string; projectId: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const sdk = useSdk();
   const { environment } = experimental_useEnvironment(id);
   const path = environment?.path;
-  if (!path) return null;
-  const name = path.split(/[\\/]/).filter(Boolean).at(-1) ?? path;
-  return (
-    <div className="gp-folder" title={path}>
-      <Icon name="Folder" aria-hidden="true" />
-      <span dir="auto">{name}</span>
-    </div>
-  );
+  const hostId = environment?.hostId;
+  useEffect(() => {
+    const pane = ref.current?.closest("[data-split-pane-id]");
+    if (!pane || !path || !hostId) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    let remove: (() => void) | undefined;
+    sdk.projects.get({ projectId, signal }).then(({ sources }) => {
+      if (signal.aborted || isProjectFolder(sources, hostId, path)) return;
+      remove = mountFolder(pane, path);
+    }).catch((error) => {
+      if (!signal.aborted) console.error("Ideal Git: cannot read project folders", error);
+    });
+    return () => {
+      controller.abort();
+      remove?.();
+    };
+  }, [sdk, projectId, hostId, path]);
+  return <span hidden ref={ref} />;
 }
 
-function ChatLinks({ threadId, environment }: ExperimentalThreadHeaderRowProps) {
+function ChatLinks({ threadId, projectId, environment }: ExperimentalThreadHeaderRowProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const panel = experimental_useAppPanel();
   const environmentId = environment?.id;
@@ -50,7 +64,7 @@ function ChatLinks({ threadId, environment }: ExperimentalThreadHeaderRowProps) 
   return (
     <>
       <span hidden ref={ref} data-gp-chat="" />
-      {environmentId && <WorkingFolder key={environmentId} id={environmentId} />}
+      {environmentId && <WorkingFolder key={environmentId} id={environmentId} projectId={projectId} />}
     </>
   );
 }
