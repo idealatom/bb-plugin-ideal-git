@@ -8,22 +8,39 @@
     "type": "git",
     "url": "https://github.com/idealatom/bb-plugin-ideal-git.git"
   },
-  "keywords": ["git", "commits", "diff"],
-  "engines": { "bb": ">=0.52", "bbPluginSdk": ">=0.6.255" },
+  "keywords": [
+    "git",
+    "commits",
+    "diff"
+  ],
+  "engines": {
+    "bb": ">=0.52",
+    "bbPluginSdk": ">=0.6.255"
+  },
   "bb": {
     "name": "Ideal Git",
-    "description": "See the thread’s working folder, copy SHAs and compare commit sizes in Info, and open commits from chat in Diff.",
-    "branding": { "icon": "GitBranch" },
+    "description": "Copy the working folder path below the composer, compare commit sizes and copy SHAs in Info, and open commits from chat in Diff.",
+    "branding": {
+      "icon": "GitBranch"
+    },
     "server": "./server.ts",
     "app": "./app.tsx",
     "skills": []
+  },
+  "bbMarketplace": {
+    "category": "code-and-reviews",
+    "screenshots": ["./screenshots/folder.jpg"]
   },
   "scripts": {
     "build": "bb plugin build",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
-  "dependencies": { "@get-bb/plugin-sdk": "0.6.255", "zod": "^4.6.5" },
+  "dependencies": {
+    "@get-bb/plugin-sdk": "0.6.255",
+    "@radix-ui/react-tooltip": "^1.5.3",
+    "zod": "^4.6.5"
+  },
   "devDependencies": {
     "@testing-library/react": "^16.3.3",
     "@types/node": "^22.0.0",

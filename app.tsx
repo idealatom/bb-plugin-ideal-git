@@ -1,4 +1,5 @@
-import { useEffect, useEffectEvent, useRef } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   definePluginApp,
   useSdk,
@@ -7,7 +8,7 @@ import {
   type ExperimentalThreadHeaderRowProps,
 } from "@get-bb/plugin-sdk/app";
 import { watchChat } from "./chat";
-import { isProjectFolder, mountFolder } from "./folder";
+import { FolderButton, isProjectFolder, mountFolder } from "./folder";
 import { CommitTab } from "./diff";
 import { CommitInfo } from "./info";
 import { useCommits } from "./git";
@@ -17,6 +18,11 @@ import "./app.css";
 function WorkingFolder({ id, projectId }: { id: string; projectId: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const sdk = useSdk();
+  const [slot] = useState(() => {
+    const node = document.createElement("span");
+    node.style.display = "contents";
+    return node;
+  });
   const { environment } = experimental_useEnvironment(id);
   const path = environment?.path;
   const hostId = environment?.hostId;
@@ -28,7 +34,7 @@ function WorkingFolder({ id, projectId }: { id: string; projectId: string }) {
     let remove: (() => void) | undefined;
     sdk.projects.get({ projectId, signal }).then(({ sources }) => {
       if (signal.aborted || isProjectFolder(sources, hostId, path)) return;
-      remove = mountFolder(pane, path);
+      remove = mountFolder(pane, slot);
     }).catch((error) => {
       if (!signal.aborted) console.error("Ideal Git: cannot read project folders", error);
     });
@@ -36,8 +42,11 @@ function WorkingFolder({ id, projectId }: { id: string; projectId: string }) {
       controller.abort();
       remove?.();
     };
-  }, [sdk, projectId, hostId, path]);
-  return <span hidden ref={ref} />;
+  }, [sdk, projectId, hostId, path, slot]);
+  return <>
+    <span hidden ref={ref} />
+    {path && createPortal(<FolderButton path={path} />, slot)}
+  </>;
 }
 
 function ChatLinks({ threadId, projectId, environment }: ExperimentalThreadHeaderRowProps) {
